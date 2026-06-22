@@ -1,0 +1,37 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+alembic
+aiosqlite
+redis
+celery
+pydantic
+pydantic-settings
+python-multipart
+python-jose[cryptography]
+bcrypt
+httpx
+neo4j
+cloudinary
+twilio
+sendgrid
+numpy
+pandas
+geopy
+pillow
+python-dotenv
+faker
+loguru
+aiofiles
+websockets
+
+# Optional AI layer — install these only if you wire in live Gemini/Claude calls
+# beyond the httpx-based copilot integration already included.
+# google-generativeai
+# anthropic
+# sentence-transformers   # heavy: pulls in PyTorch, only needed for embeddings-based dedup
+# scikit-learn
+# statsmodels
+# langgraph
+# langchain
+# langchain-google-genai

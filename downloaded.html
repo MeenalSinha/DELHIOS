@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DELHIOS | Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-container": "#152031",
+                "outline-variant": "#414754",
+                "tertiary-container": "#8990a8",
+                "on-surface-variant": "#c1c6d7",
+                "secondary-fixed-dim": "#b7c8e1",
+                "surface-tint": "#adc7ff",
+                "surface-container-highest": "#2a3548",
+                "inverse-on-surface": "#263143",
+                "on-surface": "#d8e3fb",
+                "inverse-surface": "#d8e3fb",
+                "on-error": "#690005",
+                "secondary-fixed": "#d3e4fe",
+                "surface-bright": "#2f3a4c",
+                "on-tertiary-fixed-variant": "#3f465c",
+                "on-primary-fixed-variant": "#004493",
+                "secondary": "#b7c8e1",
+                "primary-container": "#4a8eff",
+                "tertiary-fixed": "#dae2fd",
+                "surface": "#081425",
+                "on-background": "#d8e3fb",
+                "on-secondary": "#213145",
+                "surface-dim": "#081425",
+                "on-primary-container": "#00285b",
+                "surface-container-lowest": "#040e1f",
+                "secondary-container": "#3a4a5f",
+                "surface-container-high": "#1f2a3c",
+                "primary-fixed": "#d8e2ff",
+                "error-container": "#93000a",
+                "tertiary-fixed-dim": "#bec6e0",
+                "outline": "#8b90a0",
+                "on-secondary-fixed": "#0b1c30",
+                "on-tertiary": "#283044",
+                "on-secondary-fixed-variant": "#38485d",
+                "on-tertiary-fixed": "#131b2e",
+                "background": "#081425",
+                "on-secondary-container": "#a9bad3",
+                "on-error-container": "#ffdad6",
+                "surface-variant": "#2a3548",
+                "tertiary": "#bec6e0",
+                "error": "#ffb4ab",
+                "on-primary": "#002e68",
+                "inverse-primary": "#005bc0",
+                "on-tertiary-container": "#22293d",
+                "primary-fixed-dim": "#adc7ff",
+                "surface-container-low": "#111c2d",
+                "on-primary-fixed": "#001a41",
+                "primary": "#adc7ff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "margin-desktop": "40px",
+                "unit": "4px",
+                "gutter": "24px",
+                "margin-mobile": "16px",
+                "container-max": "1440px"
+            },
+            "fontFamily": {
+                "label-caps": ["JetBrains Mono"],
+                "display-lg": ["Inter"],
+                "body-md": ["Inter"],
+                "data-mono": ["JetBrains Mono"],
+                "headline-lg-mobile": ["Inter"],
+                "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "data-mono": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #081425;
+            color: #d8e3fb;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(21, 32, 49, 0.6);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .command-input:focus {
+            outline: none;
+            border-bottom: 2px solid #adc7ff;
+            box-shadow: 0 4px 12px -2px rgba(173, 199, 255, 0.2);
+        }
+        .neon-glow:hover {
+            box-shadow: 0 0 15px rgba(173, 199, 255, 0.3);
+        }
+        .scanline {
+            width: 100%;
+            height: 100px;
+            z-index: 10;
+            background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(173, 199, 255, 0.05) 50%, rgba(0, 0, 0, 0) 100%);
+            opacity: 0.1;
+            position: absolute;
+            bottom: 100%;
+            animation: scanline 8s linear infinite;
+        }
+        @keyframes scanline {
+            0% { bottom: 100%; }
+            100% { bottom: -10%; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen relative overflow-hidden">
+<!-- Animated Shader Background -->
+
+<div class="scanline"></div>
+<!-- Top Navigation -->
+<header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-margin-mobile md:px-margin-desktop py-unit">
+<nav class="bg-surface-container/60 backdrop-blur-xl border border-white/10 rounded-full mt-4 mx-auto w-full max-w-container-max flex items-center justify-between px-6 py-3 shadow-[0_0_20px_rgba(173,199,255,0.1)]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="grid_view">grid_view</span>
+<span class="font-display-lg text-headline-lg font-bold tracking-tighter text-primary">DELHIOS</span>
+</div>
+<!-- Desktop Nav Items (Hidden on Mobile as per Shell Visibility Rules) -->
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Mission</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Modules</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Wards</a>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest border border-outline-variant flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="account_circle">account_circle</span>
+</div>
+</nav>
+</header>
+<!-- Main Content -->
+<main class="flex-grow flex flex-col items-center justify-center px-margin-mobile pt-32 pb-16 z-10">
+<!-- Hero Branding -->
+<div class="text-center mb-12 w-full max-w-xl">
+<p class="font-label-caps text-label-caps text-primary tracking-widest mb-2 uppercase">CHIEF MINISTER'S OFFICE, DELHI</p>
+<h1 class="font-display-lg text-headline-lg-mobile md:text-display-lg text-on-surface leading-tight font-bold">
+                Governing before it breaks.
+            </h1>
+</div>
+<!-- Login Panel -->
+<div class="glass-panel w-full max-w-md rounded-xl p-8 flex flex-col gap-8 shadow-2xl relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary opacity-50"></div>
+<div class="flex flex-col gap-2">
+<h2 class="font-display-lg text-headline-lg text-primary tracking-tight">DELHIOS</h2>
+<p class="font-body-md text-on-surface-variant text-sm">Sign in to the governance command center.</p>
+</div>
+<form class="flex flex-col gap-6" onsubmit="return false;">
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-[10px] text-outline uppercase">Identifier / Email</label>
+<input class="bg-surface-container-low border-b-2 border-outline-variant text-on-surface font-data-mono px-4 py-3 focus:border-primary focus:ring-0 transition-all duration-300 command-input" placeholder="admin.cmo@delhi.gov.in" type="email"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-[10px] text-outline uppercase">Access Key / Password</label>
+<input class="bg-surface-container-low border-b-2 border-outline-variant text-on-surface font-data-mono px-4 py-3 focus:border-primary focus:ring-0 transition-all duration-300 command-input" placeholder="••••••••" type="password"/>
+</div>
+<button class="bg-primary text-on-primary font-label-caps py-4 rounded-lg flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all duration-300 neon-glow">
+<span>ENTER COMMAND CENTER</span>
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</form>
+<div class="flex items-center justify-between">
+<a class="text-[11px] font-label-caps text-outline hover:text-primary transition-colors" href="#">Forgot Access Key?</a>
+<a class="text-[11px] font-label-caps text-outline hover:text-primary transition-colors" href="#">Security Protocol</a>
+</div>
+</div>
+<!-- Demo Access Chips -->
+<div class="mt-12 w-full max-w-md">
+<div class="flex items-center gap-4 mb-4">
+<div class="h-px flex-grow bg-outline-variant opacity-30"></div>
+<h3 class="font-label-caps text-label-caps text-outline shrink-0">Demo access</h3>
+<div class="h-px flex-grow bg-outline-variant opacity-30"></div>
+</div>
+<div class="flex flex-wrap justify-center gap-3">
+<button class="bg-surface-container-high border border-outline-variant hover:border-primary hover:text-primary transition-all duration-200 px-4 py-2 rounded-full font-label-caps text-[11px] text-on-surface-variant active:scale-90">
+                    CM OFFICE
+                </button>
+<button class="bg-surface-container-high border border-outline-variant hover:border-primary hover:text-primary transition-all duration-200 px-4 py-2 rounded-full font-label-caps text-[11px] text-on-surface-variant active:scale-90">
+                    DEPARTMENT HEAD
+                </button>
+<button class="bg-surface-container-high border border-outline-variant hover:border-primary hover:text-primary transition-all duration-200 px-4 py-2 rounded-full font-label-caps text-[11px] text-on-surface-variant active:scale-90">
+                    FIELD OFFICER
+                </button>
+<button class="bg-surface-container-high border border-outline-variant hover:border-primary hover:text-primary transition-all duration-200 px-4 py-2 rounded-full font-label-caps text-[11px] text-on-surface-variant active:scale-90">
+                    CITIZEN
+                </button>
+</div>
+</div>
+</main>
+<!-- Map Context Backdrop (Visual Decoration Only) -->
+<div class="fixed bottom-0 left-0 w-full h-1/2 -z-10 opacity-30 mask-linear-to-top">
+<div class="absolute inset-0 grayscale contrast-125" data-alt="A futuristic, high-contrast digital map of Delhi city streets rendered in thin electric blue neon lines on a deep black background. The visualization features data points glowing subtly at key intersections, suggesting real-time predictive governance monitoring and infrastructure management across the urban landscape. The overall mood is high-tech, precise, and secure." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB4pHJ1WZHOcmzq7rJA6cW3XYmVmqlROSuV5IgG43wigZpK3iNFHX5Jc4kAy5m2-9pVZNxef3imR6T8rbw5wqmHo22EFlz7xA5FFmFbg8sGnPzvuinGDtHnd-P7eIUA0r5zfzKepimoOcvoeIp__LmImF_DaH2mx5EiKIc899KFgCUKcMMmhzGioRVZli3StAFyWFtFrjWcIg4Stg9TcGWI2i5FO86Vu0BdScqT5IXZYj1_x0Tm3rsT_B4wk40_ZVMMyNc5HEQpQ_L1')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+</div>
+<!-- Footer -->
+<footer class="w-full py-8 px-margin-mobile md:px-margin-desktop bg-surface-dim border-t border-outline-variant/30 z-10">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex flex-col gap-1 items-center md:items-start">
+<span class="font-label-caps text-label-caps text-primary">Est. 2026 // DELHIOS</span>
+<span class="font-data-mono text-[10px] text-on-surface-variant opacity-60">Governance Operating System &amp; Predictive Intelligence Platform</span>
+</div>
+<div class="flex items-center gap-gutter">
+<a class="font-data-mono text-data-mono text-on-surface-variant hover:text-primary transition-opacity hover:opacity-80 underline decoration-primary/20 underline-offset-4" href="#">Security Protocol</a>
+<a class="font-data-mono text-data-mono text-on-surface-variant hover:text-primary transition-opacity hover:opacity-80 underline decoration-primary/20 underline-offset-4" href="#">API Access</a>
+<a class="font-data-mono text-data-mono text-on-surface-variant hover:text-primary transition-opacity hover:opacity-80 underline decoration-primary/20 underline-offset-4" href="#">Node Status</a>
+</div>
+<div class="font-data-mono text-[10px] text-tertiary uppercase tracking-tighter hidden lg:block">
+                © 2024 DELHIOS GOVERNANCE ENGINE. ALL SYSTEMS OPERATIONAL.
+            </div>
+</div>
+</footer>
+<script>
+        // Simple micro-interaction for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                let ripple = document.createElement('div');
+                ripple.classList.add('ripple');
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+    </script>
+</body></html>
